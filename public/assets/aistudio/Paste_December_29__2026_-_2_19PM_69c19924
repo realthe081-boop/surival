@@ -1,0 +1,1625 @@
+menga mobail oyin yaratiber unda ormon darahtlar hayvonlar ochiq dunyo relistik animatsa efekt  multi pleyr oline oynash darakt chopish darahtni yegish animatsa efekt darahtan narsalar yashas uylar qurish surivl qilish bazasin kuchaytirish qoriqchi qoyish boshqa bazalarga hujum qilib egalab olish dostlar bilan oynagani zor oyin bolsin realistik 3d animatsa bolsin ultra # ULTRA SURVIVAL — ADVANCED GAME SYSTEMS
+
+You are a senior game developer, Three.js graphics engineer, Node.js backend engineer, multiplayer architect, and gameplay programmer.
+
+I already have an existing mobile survival game called **ULTRA SURVIVAL**.
+
+Your task is to EXTEND my existing project with 8 complete, functional, interconnected systems.
+
+## 1. EXISTING TECHNOLOGY
+
+Frontend:
+- HTML5
+- CSS3
+- JavaScript ES Modules
+- Three.js
+- WebGL 2
+- GLTF / GLB 3D models
+- PBR materials
+- Web Audio API
+
+Backend:
+- Node.js
+- Colyseus multiplayer server
+- WebSocket
+- PostgreSQL for persistent data
+- Redis for caching and scalable multiplayer coordination when needed
+- WebRTC for voice chat
+
+Physics:
+- Rapier.js
+- Real-time collision detection
+- Rigid-body simulation
+- Terrain interaction
+
+IMPORTANT:
+Do not rebuild my project from scratch.
+Inspect the existing source code first.
+Preserve existing gameplay, controls, world, player system, inventory, and multiplayer architecture.
+Integrate new features into the existing code.
+
+The game is designed for MOBILE PHONES ONLY.
+Use LANDSCAPE orientation.
+All new features must work with touchscreen controls.
+
+---
+
+# SYSTEM 1 — FARMING AND GARDENS
+
+Create a complete farming and gardening system.
+
+Features:
+- Players can find suitable land and prepare soil.
+- Add realistic soil patches and farming plots.
+- Players can plant seeds.
+- Add wheat, corn, potatoes, carrots, tomatoes, pumpkins, and fruit trees.
+- Add watering mechanics.
+- Add fertilizer and plant growth stages.
+- Plants must grow over real game time.
+- Plants must react to weather and environmental conditions.
+- Add harvest animations.
+- Harvested items must enter the player's inventory.
+- Seeds and farming tools must be usable.
+- Add a farming shop and seed trading.
+- Add fruit trees that produce fruit over time.
+- Add garden fences, water containers, and storage boxes.
+
+Growth stages:
+1. Seed planted
+2. Small sprout
+3. Young plant
+4. Mature plant
+5. Harvest-ready plant
+
+MULTIPLAYER:
+- All players see the same planted crops.
+- Crop growth state is saved on the server.
+- Prevent two players from harvesting the same crop.
+- Save farming data in PostgreSQL.
+- Synchronize important farming actions through Colyseus.
+
+---
+
+# SYSTEM 2 — VOICE CHAT AND EMOTES
+
+Create a working multiplayer communication system.
+
+VOICE CHAT:
+- Use WebRTC.
+- Use microphone permission only after the player explicitly enables voice chat.
+- Add a voice chat ON/OFF button.
+- Add microphone mute and unmute.
+- Add speaker volume control.
+- Add push-to-talk option.
+- Add proximity voice chat.
+- Players should hear nearby players more clearly.
+- Distant players should become quieter or inaudible.
+- Add voice indicators above player characters.
+- Display a microphone icon when someone is speaking.
+- Add connection status and microphone permission error handling.
+- Use a configurable STUN/TURN setup.
+- Never expose TURN credentials or secret keys in frontend code.
+- Do not record conversations by default.
+
+EMOTES:
+Add animations and emotes:
+- Wave
+- Dance
+- Sit
+- Laugh
+- Clap
+- Point
+- Celebrate
+- Sleep
+- Thumbs up
+- Greeting
+
+Create an animated mobile emote wheel.
+Synchronize emote state through Colyseus.
+Other players must see the correct animation.
+Prevent emote animations from breaking movement and combat states.
+
+---
+
+# SYSTEM 3 — HORSES AND PETS
+
+Create a realistic animal companion system.
+
+HORSES:
+- Add realistic 3D horse models.
+- Idle, walking, running, turning, and eating animations.
+- Horse movement must use physics-aware movement.
+- Players can approach and interact with horses.
+- Add mount and dismount animations.
+- Add horse riding controls for mobile.
+- Add horse stamina.
+- Add horse health and care.
+- Add a saddle and equipment system.
+- Horses must follow terrain slopes.
+- Add horse sounds and hoof sounds.
+- Save horse ownership and location.
+
+PETS:
+Add:
+- Dogs
+- Cats
+- Rabbits
+- Other suitable survival-world animals.
+
+Pet features:
+- Adopt pets.
+- Give pets names.
+- Feed pets.
+- Pet interaction animations.
+- Pets follow their owners.
+- Pets can rest and explore nearby areas.
+- Add pet inventory or equipment where appropriate.
+- Pets have persistent ownership.
+- Add simple animal AI with safe navigation.
+
+MULTIPLAYER:
+- Players can see other players' horses and pets.
+- Only authorized owners can manage their animals.
+- Synchronize animal position, state, and ownership.
+- Avoid excessive network updates.
+
+---
+
+# SYSTEM 4 — HOUSE INTERIOR DECORATION
+
+Create a complete interior decoration system.
+
+Players must be able to enter their owned houses.
+
+Add:
+- Furniture placement.
+- Beds.
+- Sofas.
+- Tables.
+- Chairs.
+- Lamps.
+- Cabinets.
+- Shelves.
+- Carpets.
+- Curtains.
+- Wall decorations.
+- Paint and wall materials.
+- Storage boxes.
+- Kitchen objects.
+- Decorative plants.
+
+PLACEMENT SYSTEM:
+- Add a mobile-friendly furniture placement mode.
+- Show a transparent placement preview.
+- Allow rotate, move, confirm, and cancel.
+- Prevent furniture from passing through walls.
+- Prevent furniture from overlapping invalid objects.
+- Use grid snapping as an optional setting.
+- Support different furniture sizes.
+- Add interaction prompts.
+
+INTERACTION:
+- Open and close doors.
+- Open storage.
+- Sit on chairs and sofas.
+- Sleep in beds.
+- Switch lights on and off.
+- Open cabinets.
+
+MULTIPLAYER:
+- All visitors see the same furniture arrangement.
+- The server validates furniture placement.
+- Save house interiors permanently.
+- Only house owners and authorized visitors can edit furniture.
+
+---
+
+# SYSTEM 5 — UNDERWATER WORLD
+
+Create a realistic underwater exploration system.
+
+VISUALS:
+- Underwater fog.
+- Blue-green color absorption.
+- Caustic light patterns.
+- Floating particles.
+- Bubbles.
+- Animated underwater plants.
+- Rocks and underwater terrain.
+- Coral reefs.
+- Realistic water surface from below.
+- Underwater light rays.
+
+GAMEPLAY:
+- Detect when the player enters water.
+- Switch to swimming movement.
+- Add underwater camera effects.
+- Add oxygen meter.
+- Oxygen decreases while underwater.
+- Allow players to return to the surface to recover oxygen.
+- Add underwater exploration locations.
+- Add safe underwater caves.
+- Add collectible resources.
+- Add underwater treasure containers.
+- Add fish and other peaceful marine life.
+- Add underwater interaction prompts.
+
+MOBILE CONTROLS:
+- Swimming joystick.
+- Up and down movement buttons.
+- Oxygen indicator.
+- Surface direction indicator.
+
+PERFORMANCE:
+- Use object pooling for bubbles and particles.
+- Use LOD for distant underwater objects.
+- Avoid expensive full-screen effects on low-end phones.
+
+---
+
+# SYSTEM 6 — WATERFALLS AND RIVERS
+
+Build realistic rivers and waterfalls throughout the world.
+
+RIVERS:
+- Flowing water shader.
+- Animated normal maps.
+- River current direction.
+- Transparent shallow water.
+- Deep-water color variation.
+- Water reflections where supported.
+- Foam near rocks.
+- Ripples around moving objects.
+- Water sounds.
+- Riverbank vegetation.
+
+WATERFALLS:
+- Animated falling-water mesh.
+- White foam at the bottom.
+- Water mist particles.
+- Splash effects.
+- Realistic waterfall sound.
+- Wet rocks near waterfalls.
+- Small pools below waterfalls.
+
+GAMEPLAY:
+- Rivers can affect player movement.
+- Strong currents can move floating objects.
+- Players can swim across suitable rivers.
+- Boats can travel on suitable water areas.
+- Add fishing locations.
+- Add collectible resources near rivers.
+
+PHYSICS:
+- Use simplified water-current forces.
+- Apply forces only to relevant objects.
+- Do not simulate every water particle as a physical body.
+- Keep performance suitable for mobile.
+
+---
+
+# SYSTEM 7 — MOUNTAIN CLIMBING
+
+Create a mountain exploration and climbing system.
+
+WORLD:
+- Large mountain formations.
+- Rocky slopes.
+- Cliffs.
+- Narrow mountain paths.
+- Snow-covered peaks where appropriate.
+- Alpine vegetation.
+- Mountain caves.
+- Scenic viewpoints.
+
+CLIMBING:
+- Detect climbable surfaces.
+- Add climbing animations.
+- Add hand and foot placement.
+- Add climbing stamina.
+- Add safe climbing zones.
+- Add mountaineering equipment as game items.
+- Add rope interaction at designated climbing locations.
+- Add climbable ladders and rock formations.
+- Add a fall-detection and respawn system.
+- Add checkpoints at selected mountain locations.
+
+MOBILE CONTROLS:
+- Climb button.
+- Directional joystick.
+- Stamina bar.
+- Context-sensitive interaction button.
+
+IMPORTANT:
+Use a clear climbing state machine.
+Prevent the character from climbing through solid geometry.
+Use Rapier collision checks and server validation.
+
+---
+
+# SYSTEM 8 — FOOTPRINTS AND NATURAL PHYSICS
+
+Create an immersive environmental interaction system.
+
+FOOTPRINTS:
+- Footprints in mud.
+- Footprints in sand.
+- Footprints in snow.
+- Different footprint shapes for different animals.
+- Footprints fade over time.
+- Rain can gradually remove footprints.
+- Snow footprints should remain visible longer than ordinary ground marks.
+- Footprints should follow player movement and terrain.
+
+NATURE PHYSICS:
+- Trees and grass react to wind.
+- Bushes move when players pass through them.
+- Grass bends near moving characters.
+- Leaves fall from trees.
+- Branches move naturally.
+- Small stones can roll on suitable slopes.
+- Dust appears when walking on dry ground.
+- Mud reacts to rain.
+- Water splashes when players enter shallow water.
+- Snow reacts to footsteps.
+- Add realistic environmental audio.
+
+PERFORMANCE:
+- Use GPU instancing for repeated vegetation.
+- Use shader-based wind animation.
+- Use pooled particles.
+- Limit footprint density.
+- Remove distant or expired effects.
+- Use different quality settings for mobile devices.
+
+---
+
+# SHARED MULTIPLAYER ARCHITECTURE
+
+Every new system must work with the existing Colyseus server.
+
+Use:
+- Server-authoritative validation for important gameplay actions.
+- Colyseus state synchronization.
+- Client-side prediction only where appropriate.
+- Interpolation for remote players and animals.
+- Reconnection handling.
+- Persistent player ownership and world data.
+- Rate limits and anti-cheat validation.
+
+Do not trust the client for:
+- Item ownership.
+- Harvesting rewards.
+- Furniture ownership.
+- Pet ownership.
+- Horse ownership.
+- Resource collection.
+- Important world-state changes.
+
+Use PostgreSQL for permanent data.
+Use Redis only where it improves cross-room coordination, caching, or scaling.
+
+---
+
+# MOBILE UI AND GRAPHICS
+
+The game must remain fully playable on phones in landscape mode.
+
+Add:
+- Responsive mobile interface.
+- Touch joystick.
+- Context interaction button.
+- Inventory shortcuts.
+- Farming action buttons.
+- Voice chat controls.
+- Emote wheel.
+- Swimming controls.
+- Climbing controls.
+- Pet interaction buttons.
+- Settings panel.
+
+Graphics settings:
+- LOW
+- MEDIUM
+- HIGH
+- ULTRA
+
+Use:
+- LOD
+- Frustum culling
+- Instanced meshes
+- Texture compression
+- Efficient shadows
+- Object pooling
+- Chunk loading
+- Adaptive render resolution
+
+Do not let new effects cause severe FPS drops.
+
+---
+
+# REQUIRED PROJECT STRUCTURE
+
+Organize the implementation into modular files.
+
+Suggested modules:
+
+src/
+  systems/
+    farming/
+    voice/
+    emotes/
+    horses/
+    pets/
+    house-interior/
+    underwater/
+    rivers/
+    waterfalls/
+    climbing/
+    footprints/
+    nature-physics/
+  multiplayer/
+  physics/
+  world/
+  ui/
+  audio/
+  assets/
+
+server/
+  rooms/
+  systems/
+  services/
+  database/
+  validation/
+
+Adapt this structure to my existing project instead of blindly replacing it.
+
+---
+
+# IMPLEMENTATION RULES
+
+1. First inspect the entire existing project.
+2. Identify existing systems and reusable code.
+3. Do not delete working features.
+4. Do not create fake multiplayer.
+5. Do not create fake online player counts.
+6. Do not use placeholder buttons for features described as functional.
+7. Do not use random fake assets when proper models already exist.
+8. Use real animation states and working interactions.
+9. Add error handling and loading states.
+10. Keep the game playable throughout development.
+
+Implement the features in stages:
+
+STAGE 1:
+Farming, crops, planting, watering, and harvesting.
+
+STAGE 2:
+Emotes and WebRTC voice chat.
+
+STAGE 3:
+Horses, pets, and animal AI.
+
+STAGE 4:
+House interiors and furniture placement.
+
+STAGE 5:
+Underwater swimming and oxygen.
+
+STAGE 6:
+Rivers, waterfalls, and water physics.
+
+STAGE 7:
+Mountain climbing.
+
+STAGE 8:
+Footprints and natural environmental physics.
+
+After each stage:
+- Run the project.
+- Check the browser console.
+- Test mobile controls.
+- Test multiplayer synchronization.
+- Check server logs.
+- Fix bugs before moving to the next stage.
+
+FINAL REQUIREMENT:
+
+Deliver working source code integrated into my existing ULTRA SURVIVAL project.
+
+Do not only explain what needs to be done.
+Actually implement each feature, connect its frontend and backend, and provide the complete updated files.
+
+If a feature requires an external service, explain the setup and required environment variables. Never expose private API keys or credentials.
+
+Prioritize stable gameplay, realistic visuals, mobile performance, and multiplayer synchronization.# FINAL DELIVERY — PLAYABLE GAME FILES
+
+After implementing all requested ULTRA SURVIVAL features:
+
+1. Create a complete and functional `index.html` file.
+2. Make `index.html` the main entry point of the game.
+3. Connect all required CSS and JavaScript files.
+4. Connect Three.js, physics, UI, controls, and game systems correctly.
+5. Add mobile landscape orientation support.
+6. Add a loading screen and a PLAY button.
+7. Add graphics settings and mobile touch controls.
+8. Make sure all buttons and implemented features work.
+9. Include all required project files and folders.
+10. Do not provide incomplete code snippets.
+
+IMPORTANT:
+- Do not put the entire backend inside index.html.
+- Keep Node.js and Colyseus server files separate.
+- Include a README with instructions for starting the game and server.
+- Configure the project so it can be launched locally.
+- Test the project and fix errors before delivery.
+
+FINAL OUTPUT:
+Provide the complete project as downloadable files or a ZIP archive, including:
+- index.html
+- CSS files
+- JavaScript files
+- assets folder
+- server folder
+- package.json
+- README.md
+
+The game must actually run, not just display a static page.# GLOBAL ONE-WORLD MULTIPLAYER SERVER
+
+Create a GLOBAL SHARED WORLD multiplayer architecture for ULTRA SURVIVAL.
+
+## 1. ONE SHARED WORLD
+
+- Every player who opens the game must enter the same persistent online world.
+- Do not create a separate world for every player.
+- Do not automatically send players to isolated private rooms.
+- All players must share the same world map.
+- Players must be able to find, meet, communicate, and interact with each other.
+- Players must see each other's characters, movements, vehicles, pets, buildings, and important world changes.
+- Every player must have a unique persistent player ID.
+
+## 2. GLOBAL WORLD ARCHITECTURE
+
+Use:
+- Three.js client.
+- Node.js backend.
+- Colyseus multiplayer.
+- WebSocket connections.
+- PostgreSQL persistent database.
+- Redis for cross-server coordination when necessary.
+
+Create one logical global world with multiple connected server processes or geographic zones if needed.
+
+IMPORTANT:
+Multiple server processes must NOT create separate independent worlds.
+
+All zones must share:
+- Player accounts and IDs.
+- World state.
+- Building ownership.
+- Inventories.
+- Farming data.
+- Animals and pets.
+- Player locations.
+- Shared economy.
+- Global events.
+
+Players must be able to move between world zones seamlessly.
+
+## 3. GLOBAL PLAYER COUNTER
+
+Create a real online player counter.
+
+Display:
+- Total players currently online.
+- Players currently in the same area.
+- Friends online.
+
+Requirements:
+- Count actual authenticated active connections.
+- Remove disconnected players correctly.
+- Prevent duplicate counting.
+- Never use fake random numbers.
+- Update the counter automatically.
+
+## 4. GLOBAL WORLD SYNCHRONIZATION
+
+Synchronize:
+- Player movement.
+- Player animations.
+- Chat and emotes.
+- Voice chat presence.
+- Farming and harvesting.
+- Houses and furniture.
+- Horses and pets.
+- Vehicles and boats.
+- Weather and time.
+- Important world events.
+
+Use server-authoritative validation for important actions.
+
+## 5. PLAYER DISCOVERY
+
+- Add nearby player discovery.
+- Add player search by ID.
+- Add friend requests.
+- Add friends list.
+- Add online status.
+- Add private messaging.
+- Add player profiles.
+
+## 6. SERVER RELIABILITY
+
+- Reconnection support.
+- Connection heartbeat.
+- Server health monitoring.
+- Database persistence.
+- Automatic recovery after server restart.
+- Rate limiting.
+- Anti-cheat validation.
+- Secure authentication.
+
+## 7. SCALABILITY
+
+The world should support increasing numbers of players.
+
+Use spatial partitioning and interest management:
+- Send nearby player updates frequently.
+- Send distant player updates less frequently.
+- Avoid sending every world update to every connected player.
+- Use connected Colyseus rooms or processes as technical zones of ONE shared world.
+- Synchronize shared data through a common backend.
+
+Do not promise unlimited players on one machine.
+Design capacity targets, load testing, and horizontal scaling.
+
+## 8. FINAL TEST
+
+Test with at least 3 separate devices or browser sessions.
+
+Verify:
+- All players enter the same world.
+- All players can see one another.
+- All players can meet at the same location.
+- World changes are visible to everyone.
+- Disconnecting and reconnecting does not create duplicate players.
+- The online counter shows real connected players.
+
+FINAL REQUIREMENT:
+Deliver a working global shared-world multiplayer system, not a simulated multiplayer . animatson suvlar oynadek yorqin suv realistik baglarni togirla kartani kotalashtir kamerani buribolsin telefonga yotgan qilib chiqar grafikasin ultra realistik qil gta6 ni grafikasin ol darahtlarga etibor ber fizikan qosh yorqin  oyin bolsin oline hama bita serverga tushin nechta oline ekaligin korsatib tursin va telefon bolimin qosh unda dostlarni id sin kritib telefon qilish yoki habar yozish bolsin hama narsa bolsin animatsa efekt ultara realistik 3d animatson efekt bilan qil UPGRADE MY EXISTING SURVIVAL GAME INTO AN ULTRA-REALISTIC NEXT-GENERATION 3D OPEN-WORLD SURVIVAL GAME.
+
+VISUAL TARGET:
+GTA 6-inspired photorealistic graphics, realistic nature, cinematic lighting, advanced water rendering, detailed trees, realistic physics, smooth animations and immersive multiplayer.
+
+IMPORTANT:
+Do not create a new empty demo. Work directly on my existing game. Preserve all current features and improve the entire world.
+
+================================
+1. ULTRA REALISTIC GRAPHICS
+================================
+
+- Make the entire game visually ultra-realistic.
+- GTA 6-inspired cinematic graphics.
+- Extremely detailed 3D environments.
+- Realistic PBR materials.
+- High-resolution textures.
+- Realistic sunlight and shadows.
+- Advanced ambient occlusion.
+- Screen-space reflections.
+- Realistic global illumination style lighting.
+- Beautiful bright colors without overexposure.
+- Realistic fog and atmospheric effects.
+- High-quality 3D rendering.
+- Dynamic shadows for all important objects.
+
+================================
+2. REALISTIC WATER SYSTEM
+================================
+
+Water is one of the most important features.
+
+- Create photorealistic 3D water.
+- Crystal-clear and bright blue water.
+- Realistic reflections like a mirror.
+- Animated water waves.
+- Realistic river and lake surfaces.
+- Water movement and flowing animation.
+- Realistic reflections of trees, sky and buildings.
+- Ripples when the player enters water.
+- Water splash particle effects.
+- Rain creates ripples on water.
+- Wet surfaces after rainfall.
+- Realistic underwater visuals.
+- Dynamic water lighting.
+
+================================
+3. ULTRA REALISTIC TREES AND NATURE
+================================
+
+Pay EXTRA attention to trees, forests and vegetation.
+
+- Highly detailed 3D trees.
+- Realistic tree trunks and bark textures.
+- Individual leaves and branches.
+- Dense forests.
+- Realistic grass with individual blades.
+- Flowers, bushes and plants.
+- Wind physics affecting branches and leaves.
+- Trees should move naturally in the wind.
+- Falling leaves.
+- Grass reacts when players walk through it.
+- Different tree types.
+- Realistic forest shadows.
+- Detailed mountains and rocks.
+- Beautiful natural landscapes.
+
+================================
+4. REALISTIC PHYSICS SYSTEM
+================================
+
+Add advanced physics:
+
+- Realistic gravity.
+- Collision detection.
+- Realistic object movement.
+- Objects fall naturally.
+- Trees and grass react to wind.
+- Stones and objects have physical properties.
+- Realistic player jumping.
+- Smooth movement and acceleration.
+- Realistic water interaction.
+- Dynamic environmental particles.
+- Physical interaction with objects.
+- Realistic vehicle physics if vehicles exist.
+
+================================
+5. EXPAND THE MAP
+================================
+
+- Make the existing map significantly larger.
+- Add new forests, mountains, rivers and lakes.
+- Add villages and abandoned buildings.
+- Add caves and hidden locations.
+- Add new exploration areas.
+- Create distant mountains and realistic horizons.
+- Add roads, paths and bridges.
+- Add more interactive locations.
+- Use world streaming so the entire map does not need to load at once.
+- Ensure smooth transitions between map areas.
+
+================================
+6. CAMERA AND MOBILE LANDSCAPE MODE
+================================
+
+MOBILE REQUIREMENTS:
+
+- Force the game into landscape orientation (horizontal phone mode).
+- Make the game interface fit the entire mobile screen.
+- Support Android phones and tablets.
+- Add smooth 360-degree camera rotation.
+- Allow players to look left, right, up and down.
+- Add mobile touch camera controls.
+- Add adjustable camera sensitivity.
+- Smooth third-person and first-person camera modes.
+- Add proper mobile movement joystick.
+- Add jump, run, crouch and interaction buttons.
+- Make all buttons responsive and comfortable.
+
+================================
+7. ONLINE MULTIPLAYER — ONE GLOBAL SERVER
+================================
+
+Create a real online multiplayer system.
+
+- All players enter one shared global server.
+- No separate fake offline players.
+- Real players can see each other.
+- Synchronize player positions.
+- Synchronize animations.
+- Synchronize player actions.
+- Synchronize world interactions.
+- Shared world state.
+- Real-time player movement.
+- Multiplayer chat.
+- Player IDs.
+- Player names above characters.
+- Player list.
+- Display current online player count.
+- Show maximum server capacity.
+- Show server connection status.
+- Show ping and latency.
+- Reconnect after connection loss.
+- Save player progress online.
+- Prevent duplicate player identities.
+- Server-authoritative important gameplay actions.
+
+ONLINE COUNTER:
+Display a beautiful interface:
+ONLINE PLAYERS: 125
+SERVER: GLOBAL SURVIVAL
+STATUS: CONNECTED
+
+The number must come from the actual server, never a fake counter.
+
+================================
+8. IN-GAME SMARTPHONE SYSTEM
+================================
+
+Add a fully interactive smartphone to the survival game.
+
+Create a realistic smartphone interface with:
+
+HOME SCREEN:
+- Phone wallpaper.
+- Time and date.
+- Battery indicator.
+- Signal indicator.
+- App icons.
+- Smooth opening and closing animations.
+
+CONTACTS:
+- Search players by ID.
+- Add friends using player ID.
+- Friend list.
+- Online/offline status.
+- Friend profiles.
+
+MESSAGES:
+- Send messages to friends.
+- Receive messages instantly.
+- Private chat.
+- Message notifications.
+- Chat history.
+- Unread message counter.
+
+CALLING:
+- Call friends by player ID.
+- Incoming call screen.
+- Accept and reject calls.
+- End call button.
+- Real-time voice chat.
+- Microphone mute.
+- Speaker settings.
+- Connection status.
+
+OTHER PHONE APPLICATIONS:
+- GPS map.
+- Player location.
+- Friends location with permission.
+- Settings.
+- Game inventory.
+- Server information.
+- Notifications.
+- Emergency survival information.
+
+All phone functions must actually work, not just look like buttons.
+
+================================
+9. SURVIVAL SYSTEM
+================================
+
+- Hunger system.
+- Thirst system.
+- Health and stamina.
+- Food collection.
+- Water collection.
+- Hunting.
+- Gathering resources.
+- Crafting.
+- Building houses.
+- Cutting trees.
+- Mining stones.
+- Inventory.
+- Tools and equipment.
+- Day and night cycle.
+- Dynamic weather.
+- Save and load player progress.
+- Multiplayer resource synchronization.
+
+================================
+10. ULTRA REALISTIC ANIMATIONS
+================================
+
+Create smooth professional 3D animations:
+
+- Walking and running.
+- Sprinting.
+- Jumping.
+- Swimming.
+- Climbing.
+- Collecting resources.
+- Cutting trees.
+- Picking up objects.
+- Opening doors.
+- Crafting.
+- Eating and drinking.
+- Character idle animations.
+- Natural body movement.
+- Smooth transitions between animations.
+
+================================
+11. CINEMATIC EFFECTS
+================================
+
+- Realistic rain.
+- Thunderstorms.
+- Lightning.
+- Fog.
+- Wind.
+- Dust particles.
+- Falling leaves.
+- Sun rays.
+- Realistic shadows.
+- Lens effects.
+- Water splashes.
+- Footstep particles.
+- Dynamic lighting.
+- Beautiful sunset and sunrise.
+
+================================
+12. SOUND DESIGN
+================================
+
+- 3D spatial audio.
+- Forest ambience.
+- Birds singing.
+- Wind blowing through trees.
+- Running water.
+- Rain and thunder.
+- Footsteps on different surfaces.
+- Realistic interaction sounds.
+- Multiplayer voice chat.
+
+================================
+13. GRAPHICS SETTINGS
+================================
+
+Create graphics settings:
+
+LOW
+MEDIUM
+HIGH
+ULTRA
+CINEMATIC
+
+Add:
+- Shadow quality.
+- Water quality.
+- Reflection quality.
+- Grass density.
+- Tree detail.
+- Render distance.
+- Anti-aliasing.
+- FPS limiter.
+
+Optimize for mobile and PC.
+
+================================
+14. FINAL DEVELOPMENT REQUIREMENTS
+================================
+
+- Inspect the existing project before changing code.
+- Keep existing functionality.
+- Implement actual working systems.
+- Do not use fake multiplayer.
+- Do not use static pictures instead of 3D environments.
+- Use animated GLB/GLTF models.
+- Use real physics and collision systems.
+- Use proper server architecture.
+- Create clean modular code.
+- Fix existing bugs.
+- Test every feature.
+- Do not leave unfinished buttons.
+- Do not remove existing content.
+- Prioritize realism, smoothness and performance.
+
+FINAL RESULT:
+
+A huge, beautiful, ultra-realistic 3D survival world inspired by GTA 6 visual quality, with detailed trees, mirror-like animated water, realistic physics, smooth 3D animations, mobile landscape controls, one shared global multiplayer server, live online counter, and a fully functional smartphone with friends, messaging and voice call# ULTRA SURVIVAL 2.0 — COMPLETE FEATURE EXPANSION
+
+ROLE:
+You are a professional senior game development team specializing in Three.js, JavaScript, Node.js, Colyseus, multiplayer architecture, realistic 3D environments, physics and mobile optimization.
+
+PROJECT:
+Upgrade my EXISTING mobile survival game into a massive realistic multiplayer open-world survival experience.
+
+TECHNOLOGY:
+- HTML5
+- CSS3
+- JavaScript ES Modules
+- Three.js
+- WebGL 2
+- Node.js
+- Colyseus
+- WebSocket
+- PostgreSQL
+- Redis when necessary
+- Rapier.js
+- GLTF / GLB
+- WebRTC
+
+IMPORTANT:
+This is an existing project. Do not delete or replace existing functionality. Inspect the source code first, create backups, understand the existing architecture and implement new features inside the current project.
+
+All new systems must be connected to the same game world and multiplayer backend.
+
+==================================================
+SYSTEM 1 — ADVANCED HOUSE BUILDING AND BASE SYSTEM
+==================================================
+
+Create a complete multiplayer building system.
+
+BUILDING:
+- Build wooden houses.
+- Build stone houses.
+- Build large bases.
+- Build walls.
+- Build roofs.
+- Build doors.
+- Build windows.
+- Build floors.
+- Build stairs.
+- Build storage rooms.
+- Build defensive structures.
+- Build campfires.
+- Build crafting stations.
+
+BUILDING MECHANICS:
+- 3D placement preview.
+- Rotate objects.
+- Move objects.
+- Grid snapping.
+- Collision detection.
+- Resource requirements.
+- Construction animations.
+- Destruction and repair.
+- Building health.
+- Upgrade building materials.
+
+MULTIPLAYER:
+- Friends can build together.
+- Base owner permissions.
+- Clan building permissions.
+- Shared storage.
+- Save all structures on the server.
+- Load structures when players return.
+- Prevent duplicate object creation.
+
+Make the building interface comfortable for mobile touchscreens.
+
+==================================================
+SYSTEM 2 — REALISTIC ANIMALS AND LIVING NATURE
+==================================================
+
+Create a living ecosystem.
+
+ANIMALS:
+- Deer.
+- Wolves.
+- Bears.
+- Foxes.
+- Rabbits.
+- Birds.
+- Fish.
+- Wild boars.
+
+ANIMAL AI:
+- Animals move naturally.
+- Animals search for food.
+- Animals drink water.
+- Animals sleep.
+- Animals react to sounds.
+- Animals avoid danger.
+- Animals interact with their environment.
+- Animals have realistic animations.
+
+NATURE:
+- Animated trees.
+- Individual moving leaves.
+- Wind simulation.
+- Falling leaves.
+- Grass movement.
+- Birds flying.
+- Butterflies.
+- Insects.
+- Forest ambience.
+- Animal sounds.
+
+Use optimized AI and animation systems. Do not simulate every distant animal at full detail.
+
+==================================================
+SYSTEM 3 — CLANS AND FRIENDS
+==================================================
+
+Create a full multiplayer social system.
+
+PLAYER:
+- Unique ID.
+- Username.
+- Avatar.
+- Player profile.
+- Online status.
+- Friends list.
+- Friend requests.
+- Block list.
+
+FRIENDS:
+- Add friends using ID.
+- Accept requests.
+- Reject requests.
+- Remove friends.
+- See online friends.
+- Join friends when permitted.
+- Private messaging.
+
+CLANS:
+- Create clan.
+- Clan name.
+- Clan logo.
+- Clan description.
+- Invite members.
+- Accept invitations.
+- Clan leader.
+- Clan administrators.
+- Member permissions.
+- Clan chat.
+- Shared clan base.
+- Clan storage.
+- Clan rankings.
+- Clan achievements.
+
+Synchronize clan data through the server.
+
+==================================================
+SYSTEM 4 — PLAYER MARKETPLACE AND TRADING
+==================================================
+
+Build a complete player-to-player economy.
+
+MARKET:
+- Market interface.
+- Buy items.
+- Sell items.
+- Search products.
+- Item categories.
+- Item descriptions.
+- Item images.
+- Item rarity.
+- Item prices.
+- Player shop.
+- Trade history.
+
+PLAYER TRADING:
+- Send trade requests.
+- Accept or reject trades.
+- Exchange resources.
+- Exchange crafted items.
+- Exchange equipment.
+- Both players must confirm the final trade.
+- Show both inventories before confirmation.
+
+SECURITY:
+- All transactions validated by the server.
+- Atomic database transactions.
+- Prevent duplicate transactions.
+- Prevent item duplication.
+- Prevent negative balances.
+- Record transaction history.
+
+Never trust prices, balances or inventory values sent directly by clients.
+
+==================================================
+SYSTEM 5 — SMART NPC AND QUEST SYSTEM
+==================================================
+
+Create realistic NPC characters.
+
+NPC TYPES:
+- Merchants.
+- Travelers.
+- Fishermen.
+- Farmers.
+- Guides.
+- Village residents.
+
+NPC BEHAVIOR:
+- Walking.
+- Sitting.
+- Talking.
+- Trading.
+- Working.
+- Sleeping.
+- Reacting to nearby players.
+
+QUEST SYSTEM:
+- Daily missions.
+- Exploration missions.
+- Resource collection.
+- Crafting missions.
+- Fishing missions.
+- Building missions.
+- Discovery missions.
+
+QUEST UI:
+- Quest title.
+- Quest description.
+- Progress bar.
+- Reward.
+- Completion notification.
+- Quest history.
+
+Quest rewards must be validated and granted by the server.
+
+==================================================
+SYSTEM 6 — FISHING AND BOAT SYSTEM
+==================================================
+
+Create a realistic fishing experience.
+
+FISHING:
+- Equip fishing rod.
+- Select fishing location.
+- Cast fishing line.
+- Animated fishing line.
+- Floating fishing bobber.
+- Fish movement.
+- Bite notification.
+- Fishing mini-game.
+- Catch different fish.
+- Fish inventory.
+- Sell fish.
+- Cook fish.
+
+BOATS:
+- Small wooden boats.
+- Motorboats.
+- Realistic 3D boat models.
+- Water movement.
+- Boat steering.
+- Acceleration.
+- Boat collisions.
+- Boat passenger seats.
+- Multiplayer boat synchronization.
+
+WATER:
+- Animated waves.
+- Boat wakes.
+- Water splashes.
+- Reflections.
+- Realistic shoreline interaction.
+
+==================================================
+SYSTEM 7 — CAVES AND UNDERGROUND WORLD
+==================================================
+
+Expand the world with underground exploration.
+
+ENVIRONMENTS:
+- Large caves.
+- Underground tunnels.
+- Hidden rooms.
+- Underground lakes.
+- Rock formations.
+- Crystals.
+- Mineral deposits.
+- Abandoned underground buildings.
+
+EFFECTS:
+- Dynamic cave lighting.
+- Flashlight system.
+- Realistic shadows.
+- Water dripping.
+- Dust particles.
+- Echoing audio.
+- Underground fog.
+
+GAMEPLAY:
+- Mining.
+- Resource gathering.
+- Hidden treasures.
+- Cave exploration missions.
+- Underground storage.
+- Discoverable secret areas.
+
+Use optimized lighting and geometry for mobile devices.
+
+==================================================
+SYSTEM 8 — GPS, MAP AND SMARTPHONE APPS
+==================================================
+
+Create a fully functional in-game smartphone.
+
+PHONE INTERFACE:
+- Modern smartphone design.
+- Animated app opening.
+- Notifications.
+- Clock.
+- Battery indicator.
+- Signal indicator.
+- Smooth transitions.
+
+APPLICATIONS:
+
+1. GPS MAP:
+- Full world map.
+- Player position.
+- Map zoom.
+- Navigation markers.
+- Custom location markers.
+- Friends' positions with permission.
+- Clan base locations.
+
+2. MESSENGER:
+- Private messages.
+- Friend chats.
+- Clan chat.
+- Message notifications.
+- Chat history.
+
+3. CONTACTS:
+- Search by player ID.
+- Add friends.
+- Online status.
+- Player profiles.
+
+4. CALLING:
+- Voice calls.
+- Incoming call screen.
+- Accept and reject.
+- WebRTC audio.
+- Microphone controls.
+
+5. MARKET:
+- Marketplace access.
+- Trade notifications.
+
+6. PROFILE:
+- Player statistics.
+- Achievements.
+- Clan.
+- Friends.
+
+7. SETTINGS:
+- Sound.
+- Graphics.
+- Camera sensitivity.
+- Language.
+- Privacy.
+
+All buttons must perform real actions.
+
+==================================================
+SYSTEM 9 — PHOTO MODE AND VIDEO RECORDING
+==================================================
+
+Create an advanced cinematic photo mode.
+
+CAMERA:
+- Free camera movement.
+- Camera rotation.
+- Zoom.
+- Camera height.
+- Field of view.
+- Focus distance.
+- Depth of field.
+- Camera positioning.
+
+PHOTO EFFECTS:
+- Cinematic color grading.
+- Exposure.
+- Brightness.
+- Contrast.
+- Saturation.
+- Bloom.
+- Blur.
+- Vignette.
+- Filters.
+
+PHOTO:
+- Hide game UI.
+- Capture screenshot.
+- Save image.
+- Preview image.
+- Return to gameplay.
+
+VIDEO:
+- Record gameplay.
+- Start recording.
+- Stop recording.
+- Recording indicator.
+- Save video locally.
+- Handle mobile storage limitations.
+
+Use browser-supported MediaRecorder and canvas capture APIs where available. Clearly communicate unsupported formats and permissions.
+
+==================================================
+SYSTEM 10 — DYNAMIC WEATHER AND FOUR SEASONS
+==================================================
+
+Create a complete dynamic environment simulation.
+
+WEATHER:
+- Clear sky.
+- Rain.
+- Heavy rain.
+- Thunderstorms.
+- Fog.
+- Wind.
+- Snow.
+- Cloudy weather.
+
+FOUR SEASONS:
+
+SPRING:
+- Green grass.
+- Flowers.
+- New leaves.
+- Fresh atmosphere.
+
+SUMMER:
+- Bright sunlight.
+- Dense vegetation.
+- Clear blue skies.
+- Warm atmosphere.
+
+AUTUMN:
+- Orange and yellow leaves.
+- Falling leaves.
+- Wind.
+- Foggy mornings.
+
+WINTER:
+- Snow-covered ground.
+- Snow-covered trees.
+- Snowfall.
+- Frozen water where appropriate.
+- Cold atmospheric lighting.
+
+DYNAMIC SYSTEM:
+- Real-time day and night.
+- Sunrise.
+- Sunset.
+- Moonlight.
+- Moving clouds.
+- Weather transitions.
+- Wind intensity.
+- Temperature.
+- Environmental sound changes.
+
+The world weather must be synchronized across connected players.
+
+==================================================
+GLOBAL MULTIPLAYER INTEGRATION
+==================================================
+
+Every new system must work with the real global multiplayer server.
+
+Synchronize:
+- Player positions.
+- Player animations.
+- House construction.
+- Base ownership.
+- Shared storage.
+- Animals when relevant.
+- Boats.
+- NPC quest progress.
+- Marketplace transactions.
+- Clan membership.
+- Weather.
+- World time.
+- Fishing results.
+- World resources.
+
+Use Colyseus rooms and authoritative server state.
+
+The client must not be trusted with important economic, inventory or ownership decisions.
+
+Use persistent PostgreSQL storage.
+
+Create proper reconnect and recovery systems.
+
+==================================================
+MOBILE USER INTERFACE
+==================================================
+
+Everything must be optimized for mobile landscape orientation.
+
+Create:
+- Movement joystick.
+- Camera joystick.
+- Jump button.
+- Sprint button.
+- Crouch button.
+- Inventory button.
+- Build button.
+- Phone button.
+- Map button.
+- Interaction button.
+- Fishing button when appropriate.
+
+UI requirements:
+- Modern game interface.
+- Smooth animations.
+- Large touch targets.
+- Responsive layouts.
+- Safe area support.
+- No overlapping controls.
+- Adjustable sensitivity.
+
+==================================================
+MOBILE PERFORMANCE
+==================================================
+
+Optimize all features for mobile GPUs and memory.
+
+Use:
+- InstancedMesh.
+- LOD.
+- Frustum culling.
+- Geometry reuse.
+- Texture compression.
+- Adaptive resolution.
+- Efficient shadows.
+- Object pooling.
+- Chunk loading.
+- Lazy loading.
+- Shader optimization.
+
+Implement LOW, MEDIUM, HIGH and ULTRA graphics presets.
+
+Do not force expensive effects on low-end devices.
+
+==================================================
+IMPLEMENTATION AND DELIVERY
+==================================================
+
+Work in stages.
+
+STAGE 1:
+Inspect existing project and make backups.
+
+STAGE 2:
+Implement building and world systems.
+
+STAGE 3:
+Implement animal AI and NPC systems.
+
+STAGE 4:
+Implement clans, friends and marketplace.
+
+STAGE 5:
+Implement fishing, boats and underground exploration.
+
+STAGE 6:
+Implement smartphone and GPS.
+
+STAGE 7:
+Implement photo mode and video recording.
+
+STAGE 8:
+Implement weather and seasons.
+
+STAGE 9:
+Integrate all systems into multiplayer.
+
+STAGE 10:
+Test the entire game on real mobile devices.
+
+DELIVERY REQUIREMENTS:
+
+- Provide complete source code.
+- Create all required files.
+- Do not provide pseudocode instead of implementation.
+- Do not leave nonfunctional buttons.
+- Do not use fake online players.
+- Do not simulate completed features without implementing them.
+- Report incomplete dependencies honestly.
+- Provide installation instructions.
+- Provide server startup instructions.
+- Provide mobile testing instructions.
+
+FINAL GOAL:
+
+Create a beautiful, realistic, massive, living multiplayer survival world where players can build bases, explore forests, discover caves, fish, travel by boats, create clans, trade items, communicate through smartphones, complete missions and experience changing seasons together.
+
+The game must feel alive, realistic, immersive and professionally developed.

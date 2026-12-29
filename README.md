@@ -1,11 +1,33 @@
-<div align="center">
+# ULTRA SURVIVAL — 3D Onlayn Ochiq Dunyo O'yini
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Haqiqiy onlayn o'yinchilar bilan 3D ochiq dunyoda omon qolish, uy qurish, baliq ovlash, klan tuzish va birgalikda bazalarga hujum qilish o'yini. Barcha jangchilar haqiqiy onlayn odamlar (AI askarlar / botlar yo'q).
 
-  <h1>Built with AI Studio</h2>
+## Ishga tushirish (Local Run)
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+1. Node.js 20+ o'rnatilgan bo'lsin.
+2. Kutubxonalarni o'rnating:
+   ```bash
+   npm install
+   ```
+3. Serverni ishga tushiring:
+   ```bash
+   npm run dev
+   ```
+4. Brauzerda oching: `http://localhost:3000`
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Production build
+```bash
+npm run build
+npm start
+```
 
-</div>
+## Asosiy boshqaruv
+- `WASD` — Harakat
+- `Space` — Sakrash / Suzish
+- `F` — Chopish / Ov / Hujum
+- `E` — Harakat (Ot, Qayiq, Eshik, Ekin, Baliq)
+- `B` — Qurish menyusi (Devor, Eshik, Tikanli to'siq, Kuzatuv minorasi)
+- `L` — Qo'l chirog'i
+- `I` — Sumka / Yasash / Kuchaytirish
+- `M` — Smartfon (Kontaktlar, Chat, Qo'ng'iroq, Ob-havo, Xarita, Klan)
+- `Esc` / `P` — Pauza va `.zip` yuklab olish

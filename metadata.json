@@ -1,0 +1,6 @@
+{
+  "name": "ULTRA SURVIVAL",
+  "description": "Ultra-realistic 3D open-world multiplayer survival game with forests, mirror-like water, waterfall, farming, building, guards, horses, pets, boats, caves, dynamic weather, and an in-game smartphone.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
